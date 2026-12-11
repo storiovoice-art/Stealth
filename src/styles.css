@@ -182,3 +182,5 @@ table.stats td:last-child { text-align: right; font-weight: 700; }
 
 /* Knopfzeile bleibt in langen Panels sichtbar */
 .panel .row { position: sticky; bottom: -18px; padding: 10px 0 4px; margin-bottom: -4px; background: linear-gradient(transparent, var(--panel-solid) 30%); }
+.pause-cols { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 22px; }
+.pause-cols .controls-help { margin-top: 0; }

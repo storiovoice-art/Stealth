@@ -78,19 +78,28 @@ export class Screens {
   pause(game) {
     const ch = game.mission.challenges;
     this.show(`
-      <div class="panel">
-        <h2>Pause</h2>
-        <div class="pause-info">${esc(game.mission.title)} · ${fmtTime(game.time)}</div>
-        <ul class="blist small">${ch.map((c) => `<li>${esc(c.text)}</li>`).join('')}</ul>
-        <div class="controls-help">
-          <b>Steuerung:</b> Linke Bildschirmhälfte = Joystick (ganz auslenken = rennen) · Rechts wischen = Kamera drehen · Zwei Finger = Zoom ·
-          Aktionsknopf für Aufheben, Betäuben, Verkleiden, Tragen · Werfen-Knopf halten zum Zielen, loslassen zum Werfen.
-        </div>
-        <div class="col">
-          <button class="btn primary" data-act="resume">Fortsetzen</button>
-          <button class="btn" data-act="restart">Neu starten</button>
-          <button class="btn" data-act="settings-ingame">Einstellungen</button>
-          <button class="btn" data-act="quit">Hauptmenü</button>
+      <div class="panel wide">
+        <div class="pause-cols">
+          <div>
+            <h2>Pause</h2>
+            <div class="pause-info">${esc(game.mission.title)} · ${fmtTime(game.time)}</div>
+            <div class="col">
+              <button class="btn primary" data-act="resume">Fortsetzen</button>
+              <button class="btn" data-act="restart">Neu starten</button>
+              <button class="btn" data-act="settings-ingame">Einstellungen</button>
+              <button class="btn" data-act="quit">Hauptmenü</button>
+            </div>
+          </div>
+          <div>
+            <h3>Herausforderungen</h3>
+            <ul class="blist small">${ch.map((c) => `<li>${esc(c.text)}</li>`).join('')}</ul>
+            <h3>Steuerung</h3>
+            <div class="controls-help">
+              Linke Hälfte: Joystick (ganz auslenken = rennen) · Rechts wischen: Kamera drehen · Zwei Finger: Zoom ·
+              Großer Knopf: Aufheben, Betäuben, Verkleiden, Tragen, Klettern · Kleiner Knopf: Alternative (z. B. Ausschalten) ·
+              Werfen halten = zielen, loslassen = werfen.
+            </div>
+          </div>
         </div>
       </div>`, 'dim');
   }
