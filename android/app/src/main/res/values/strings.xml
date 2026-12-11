@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Schattengast</string>
+    <string name="title_activity_main">Schattengast</string>
+    <string name="package_name">de.schattengast.spiel</string>
+    <string name="custom_url_scheme">de.schattengast.spiel</string>
+</resources>

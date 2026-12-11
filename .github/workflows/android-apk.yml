@@ -1,0 +1,70 @@
+name: Android-APK bauen
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Spiel bauen (Vite)
+        run: npm run build
+
+      - name: Web-Dateien in das Android-Projekt kopieren
+        run: npx cap sync android
+
+      - name: APK bauen (Gradle)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: APK umbenennen
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk out/Schattengast.apk
+          ls -la out
+
+      - name: Als Artefakt speichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: Schattengast-APK-${{ github.run_number }}
+          path: out/Schattengast.apk
+
+      - name: Als Testversion veröffentlichen (Releases-Seite)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete testversion --yes --cleanup-tag || true
+          gh release create testversion out/Schattengast.apk \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Schattengast – Testversion ${{ github.run_number }}" \
+            --notes "Automatisch gebaut aus Branch ${{ github.ref_name }} (Commit ${GITHUB_SHA::7}). Auf dem Handy: Schattengast.apk herunterladen und installieren."
